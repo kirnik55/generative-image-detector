@@ -2,6 +2,18 @@
 
 Исследовательский прототип для бинарной классификации фотографий и полностью синтезированных кадров. Использует EfficientNet-B0 и обучаемый линейный слой. Перед первым анализом необходимо получить веса по инструкции ниже. Проверка частичных подмен и калибровка вероятности не проводились. Порог классификации равен 0,5.
 
+## Быстрый запуск обученной модели
+
+Скачайте [архив проверенных весов и результатов](https://github.com/kirnik55/generative-image-detector/releases/download/pilot-v1/SynthBuster-results.zip). В папку results рядом с app.py положите из архива файл large.pt. Из корня проекта в Windows PowerShell выполните:
+
+~~~powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn app:app --host 127.0.0.1 --port 8000
+~~~
+
+Откройте http://127.0.0.1:8000/. Сетевой доступ при анализе не требуется. На общем тесте из 48 кадров вариант на 32 изображениях дал 32 верных решения, вариант на 128 изображениях — 34. Результаты проверки и графики находятся в results. При пороге 0,5 вторая модель пропустила 11 из 24 синтетических кадров. В интерфейсе показана некалиброванная оценка.
+
 ## Данные с Kaggle
 
 В ноутбуке Kaggle через Add Input подключите обе публикации версии 1:
@@ -22,8 +34,9 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m unittest -v test_prepare
 .\.venv\Scripts\python.exe prepare.py --real "D:\data\synthbuster_real_raise" --fake "D:\data\synthbuster\dalle2" --out manifest.csv
-.\.venv\Scripts\python.exe experiment.py --manifest manifest.csv --out results
-.\.venv\Scripts\python.exe test_model.py --manifest manifest.csv --out results
+.\.venv\Scripts\python.exe experiment.py --manifest manifest.csv --out repeat
+.\.venv\Scripts\python.exe test_model.py --manifest manifest.csv --out repeat
+Copy-Item repeat\large.pt results\large.pt
 .\.venv\Scripts\python.exe -m uvicorn app:app --host 127.0.0.1 --port 8000
 ~~~
 

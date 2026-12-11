@@ -32,6 +32,10 @@ def prepare(real, fake, out, seed, small, large, test):
     groups = sorted(sources[0].keys() & sources[1].keys())
     if len(groups) < large + test:
         raise ValueError(f"Полных пар {len(groups)}, требуется {large + test}")
+    # Match the scene subset selected by fetch_pairs.py when the full corpus is mounted.
+    if len(groups) > large + test:
+        random.Random(seed).shuffle(groups)
+        groups = sorted(groups[:large + test])
     random.Random(seed).shuffle(groups)
     seen, rows = set(), []
     for i, group in enumerate(groups[:large + test]):

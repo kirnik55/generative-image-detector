@@ -23,6 +23,7 @@ jobs:
           python-version: '3.11'
       - name: Подготовка пар
         run: |
+          if [ -d results ]; then mv results published-results; fi
           python -m pip install -q kagglehub Pillow==11.3.0
           python -m unittest -v test_prepare
           python fetch_pairs.py
