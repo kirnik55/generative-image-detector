@@ -1,0 +1,14 @@
+{
+  "seed": 42,
+  "epochs": 30,
+  "lr": 0.005,
+  "threshold": 0.5,
+  "optimizer": "AdamW",
+  "weight_decay": 0.01,
+  "device": "cpu",
+  "cpu": "",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "torch": "2.5.1+cpu",
+  "torchvision": "0.20.1+cpu",
+  "manifest_sha256": "303e0086ea44944de1fb0ba9a021afe5f06c147d8e263a491816b5e68bbd9eb7"
+}
